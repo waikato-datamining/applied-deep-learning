@@ -56,20 +56,20 @@ docker run --rm -u $(id -u):$(id -g) \
 For training, we will use the following docker image:
 
 ```
-waikatodatamining/paddleclas:2.6.0_cuda11.8
+waikatodatamining/paddleclas:2026-11-12_cuda13.0
 ```
 
 If you only have a CPU machine available, then use this one instead:
 
 ```
-waikatodatamining/paddleclas:2.6.0_cpu
+waikatodatamining/paddleclas:2026-11-12_cpu
 ```
 
 The training script is called `paddleclas_train`, for which we can invoke the help screen as follows:
 
 ```bash
-docker run --rm -t waikatodatamining/paddleclas:2.6.0_cuda11.8 paddleclas_train --help   # GPU
-docker run --rm -t waikatodatamining/paddleclas:2.6.0_cpu paddleclas_train --help        # CPU
+docker run --rm -t waikatodatamining/paddleclas:2026-11-12_cuda13.0 paddleclas_train --help   # GPU
+docker run --rm -t waikatodatamining/paddleclas:2026-11-12_cpu paddleclas_train --help        # CPU
 ```
 
 It is good practice creating a separate sub-directory for each training run, with a directory name that hints at
@@ -99,7 +99,7 @@ docker run --rm \
   -v `pwd`:/workspace \
   -v `pwd`/cache:/.paddleclas \
   -v `pwd`/cache/visualdl:/.visualdl \
-  -t waikatodatamining/paddleclas:2.6.0_cuda11.8 \
+  -t waikatodatamining/paddleclas:2026-11-12_cuda13.0 \
   paddleclas_export_config \
   -i /opt/PaddleClas/ppcls/configs/quick_start/ResNet50_vd.yaml \
   -o /workspace/output/5flowers-paddleclas-r50/ResNet50_vd.yaml \
@@ -122,7 +122,7 @@ docker run --rm \
   -v `pwd`:/workspace \
   -v `pwd`/cache:/.paddleclas \
   -v `pwd`/cache/visualdl:/.visualdl \
-  -t waikatodatamining/paddleclas:2.6.0_cpu \
+  -t waikatodatamining/paddleclas:2026-11-12_cpu \
   paddleclas_export_config \
   -i /opt/PaddleClas/ppcls/configs/quick_start/ResNet50_vd.yaml \
   -o /workspace/output/5flowers-paddleclas-r50/ResNet50_vd.yaml \
@@ -149,7 +149,7 @@ docker run --rm \
   -v `pwd`:/workspace \
   -v `pwd`/cache:/.paddleclas \
   -v `pwd`/cache/visualdl:/.visualdl \
-  -t waikatodatamining/paddleclas:2.6.0_cuda11.8 \
+  -t waikatodatamining/paddleclas:2026-11-12_cuda13.0 \
   paddleclas_train \
   -c /workspace/output/5flowers-paddleclas-r50/ResNet50_vd.yaml
 ```
@@ -163,7 +163,7 @@ docker run --rm \
   -v `pwd`:/workspace \
   -v `pwd`/cache:/.paddleclas \
   -v `pwd`/cache/visualdl:/.visualdl \
-  -t waikatodatamining/paddleclas:2.6.0_cpu \
+  -t waikatodatamining/paddleclas:2026-11-12_cpu \
   paddleclas_train \
   -c /workspace/output/5flowers-paddleclas-r50/ResNet50_vd.yaml
 ```
@@ -184,7 +184,7 @@ docker run --rm \
   -v `pwd`:/workspace \
   -v `pwd`/cache:/.paddleclas \
   -v `pwd`/cache/visualdl:/.visualdl \
-  -t waikatodatamining/paddleclas:2.6.0_cuda11.8 \
+  -t waikatodatamining/paddleclas:2026-11-12_cuda13.0 \
   paddleclas_predict_poll \
   --model_path /workspace/output/5flowers-paddleclas-r50/best_model \
   --config /workspace/output/5flowers-paddleclas-r50/ResNet50_vd.yaml \
@@ -201,7 +201,7 @@ docker run --rm \
   -v `pwd`:/workspace \
   -v `pwd`/cache:/.paddleclas \
   -v `pwd`/cache/visualdl:/.visualdl \
-  -t waikatodatamining/paddleclas:2.6.0_cpu \
+  -t waikatodatamining/paddleclas:2026-11-12_cpu \
   paddleclas_predict_poll \
   --model_path /workspace/output/5flowers-paddleclas-r50/best_model \
   --config /workspace/output/5flowers-paddleclas-r50/ResNet50_vd.yaml \
